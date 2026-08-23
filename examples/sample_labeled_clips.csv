@@ -1,0 +1,3 @@
+path,text_devanagari,speaker,duration_s,source_track,verse_id
+data/clips/demo_0000.wav,धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः,owner_chanter,4.200,demo,mb.bhagavadgita.1.1.a
+data/clips/demo_0001.wav,मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय,owner_chanter,4.100,demo,mb.bhagavadgita.1.1.b

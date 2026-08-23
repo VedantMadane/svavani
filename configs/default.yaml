@@ -1,0 +1,74 @@
+# SvaVāṇī channel + data layout
+# Only use a channel you own. Default is the project author's channel.
+
+channel:
+  # YouTube channel ID (Studio URL ends with this)
+  id: "UCUM6VLeuCe22Doink_9G27Q"
+  # Human label for folder names / model cards
+  label: "owner-chant"
+  # Optional: public channel URL (videos tab)
+  url: "https://www.youtube.com/channel/UCUM6VLeuCe22Doink_9G27Q/videos"
+
+paths:
+  root: "data"
+  raw_audio: "data/raw_audio"
+  vocals: "data/vocals"
+  clips: "data/clips"
+  manifests: "data/manifests"
+  references: "data/references"
+  checkpoints: "data/checkpoints"
+  renders: "data/renders"
+
+fetch:
+  # yt-dlp format: best audio
+  audio_format: "bestaudio/best"
+  # Convert to wav for training
+  sample_rate: 24000
+  channels: 1
+  # Resume file for yt-dlp
+  archive_file: "data/manifests/yt_archive.txt"
+  # Sleep between downloads (be polite to YouTube)
+  sleep_interval_s: 1.0
+
+separate:
+  # demucs model; requires `pip install demucs` or extras [separate]
+  model: "htdemucs"
+  two_stems: "vocals"
+
+segment:
+  # Target clip length for TTS fine-tunes (seconds)
+  min_s: 2.0
+  max_s: 15.0
+  # Silence-based split
+  silence_thresh_db: -40
+  min_silence_ms: 400
+
+dataset:
+  # metadata CSV columns: path|text_devanagari|speaker|duration_s|source_video_id|start_s|end_s
+  speaker_id: "owner_chanter"
+  # For Mahābhārata-scale text: attach verse ids when known
+  require_devanagari: true
+  # Language tag for model cards
+  language: "sa"
+
+train:
+  # Relative to vendor vagdhenu root
+  finetune_script: "training/finetune_indicf5.py"
+  # Warm-start checkpoint (download via vagdhenu scripts/download_weights.py)
+  warm_checkpoint: "models/model_last.pt"
+  vocab: "models/vocab.txt"
+  epochs: 100
+  lr: 1.0e-5
+  # Frame batch size — reduce on small GPUs
+  batch_size: 4800
+  wandb_project: "svavani"
+  wandb_name: "owner-chant-ft"
+
+render:
+  # Meter key must exist in vagdhenu reference bank after you rebuild it from your voice
+  default_meter: "anushtubh"
+  seed: 60
+
+ethics:
+  own_voice_only: true
+  refuse_foreign_channel_without_flag: true

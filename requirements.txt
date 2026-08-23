@@ -1,0 +1,4 @@
+# Core (lightweight) deps for data pipeline. For training/inference install vendor Vāgdhenu.
+-e .
+yt-dlp>=2024.8.0
+pydub>=0.25.1

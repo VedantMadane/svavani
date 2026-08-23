@@ -1,0 +1,5 @@
+# Example override for a second channel you own (copy and edit)
+channel:
+  id: "UCxxxxxxxxxxxxxxxxxxxxxx"
+  label: "other-owned-channel"
+  url: "https://www.youtube.com/channel/UCxxxxxxxxxxxxxxxxxxxxxx/videos"

@@ -1,0 +1,14 @@
+# NOTICE
+
+SvaVāṇī (this project) is an independent open-source pipeline that *builds on*
+and is designed to work with:
+
+  Vāgdhenu — https://github.com/prathoshap/vagdhenu
+  Copyright of Vāgdhenu belongs to its authors (Prof. Prathosh A.P. and contributors).
+  Licensed under the Apache License, Version 2.0.
+
+This repository does NOT redistribute Vāgdhenu model weights by default.
+Users must obtain weights per Vāgdhenu / Hugging Face terms.
+
+YouTube audio obtained via this pipeline remains the responsibility of the user.
+Only process channels and content you own or have rights to use for model training.
